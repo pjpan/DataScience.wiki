@@ -7,10 +7,8 @@
 所以根据这个流程，我们可以知道物流公司和快递员可以是不同的端口号，即由不同的输出单元组成；
 
 
-# 定义flask的应用实例，用来进行任务分发
+# 定义flask的应用实例，用来进行任务分发，定义一个test_flask.py文件；
 `
-# test_flask.py
-
 from flask import Flask
 
 app = Flask(__name__)
