@@ -1,29 +1,28 @@
 
-
-* 配置问题
+## 配置问题
 
 nginx.conf的配置
 gunicorn的启动
 flask的写法
 
 
-* 如何进行测试：
+## 如何进行测试：
 1.	写一个test.py文件，看一下nginx和flask是否连通
 
-* 502错误：
+## 502错误：
  
-原因有两个：
+## 原因有两个：
 1．	nginx到上游的端口号之间不通；
 2．	本身启动的flask的程序有问题；
 
-* Internal Server Error
+## Internal Server Error
 一般情况下是，本身服务是有问题的，可以用log进行追溯发现问题在哪里。
 
 
-* 如何查看log
+## 如何查看log
 1.	通过log记录，nginx本身会记录error.log和access.log，可以对这两个文件进行查看；
 
-* [ERROR] Can't connect to ('127.0.0.1', 9001)
+## [ERROR] Can't connect to ('127.0.0.1', 9001)
 一般性出现这个错误的原因是端口号被占用了，你可以查看相应的端口号
 [root@CNSZ445979 AddressSimilarity]# netstat -anlp | grep 9001
 
