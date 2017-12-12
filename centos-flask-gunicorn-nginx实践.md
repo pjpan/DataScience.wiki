@@ -6,9 +6,8 @@
 物流公司就是一个nginx，gunicorn就是快递员，他们负责中转和运货，最后我可以得到我想要的东西；
 所以根据这个流程，我们可以知道物流公司和快递员可以是不同的端口号，即由不同的输出单元组成；
 
-
 # 定义flask的应用实例，用来进行任务分发，定义一个test_flask.py文件；
-`
+```
 from flask import Flask
 
 app = Flask(__name__)
@@ -21,7 +20,7 @@ if __name__ == '__main__':
     #from werkzeug.contrib.fixers import ProxyFix  # 经过测试，可以不需要用到这个东西
     #app.wsgi_app = ProxyFix(app.wsgi_app)
     app.run()
-`
+```
 
 # 一些常用问题罗列
 ## 配置问题
