@@ -1,4 +1,34 @@
+整个运行的节奏：flask->gunicorn->nginx；
+大概运行的逻辑和物流的逻辑很像，整个流程是：
+1.我在网站上买了一个鼠标；
+2.网站会发送到相应的物流公司
+3.物流公司的快递员把鼠标送到我的手中;
+物流公司就是一个nginx，gunicorn就是快递员，他们负责中转和运货，最后我可以得到我想要的东西；
+所以根据这个流程，我们可以知道物流公司和快递员可以是不同的端口号，即由不同的输出单元组成；
 
+
+# 定义flask的应用实例，用来进行任务分发
+`
+# test_flask.py
+
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello World!'
+
+if __name__ == '__main__':
+    from werkzeug.contrib.fixers import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app)
+    app.run()
+`
+
+
+***
+
+# 一些常用问题罗列
 ## 配置问题
 
 nginx.conf的配置
