@@ -18,13 +18,10 @@ def hello_world():
     return 'Hello World!'
 
 if __name__ == '__main__':
-    from werkzeug.contrib.fixers import ProxyFix
-    app.wsgi_app = ProxyFix(app.wsgi_app)
+    #from werkzeug.contrib.fixers import ProxyFix  # 经过测试，可以不需要用到这个东西
+    #app.wsgi_app = ProxyFix(app.wsgi_app)
     app.run()
 `
-
-
-***
 
 # 一些常用问题罗列
 ## 配置问题
