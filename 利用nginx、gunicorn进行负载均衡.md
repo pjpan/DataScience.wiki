@@ -92,4 +92,17 @@ http {
 }
 ```
 
+2. 启动nginx，开始监听9090端口
+```
+nginx -c nginx.conf
+```
 
+3. flask的配置，falsk主程序，main.py，设置如下： 
+
+
+4. 启动gunicorn的配置；
+```
+/home/app/anaconda3/bin/python /home/app/anaconda3/bin/gunicorn -c gun_2.py main:app
+/home/app/anaconda3/bin/python /home/app/anaconda3/bin/gunicorn -c gun_1.py main:app
+```
+这里需要注意的是，需要python环境中安装gunicorn,否则会报错；
