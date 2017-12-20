@@ -176,12 +176,12 @@ def say_hi():
 
 
 if __name__ == '__main__':
-    # from werkzeug.contrib.fixers import ProxyFix
+    # from werkzeug.contrib.fixers import ProxyFix # 不需要设置额外的端口也能正常启动
     # app.wsgi_app = ProxyFix(app.wsgi_app)
-    app.run(port=9090)
+    app.run()
 ```
 
-* 设置run_multi.sh，设置gunicorn启动脚本，利用shell来启动脚本;
+* 设置run_multi.sh，启动gunicorn启动脚本，利用shell来启动脚本;
 
 ```
 #!/bin/sh
