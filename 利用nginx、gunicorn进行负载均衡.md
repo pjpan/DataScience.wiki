@@ -1,0 +1,95 @@
+利用nginx和gunicorn进行负载均衡的设置，需要进行两个地方的设置，首先是：
+1. 设置nginx, 配置nginx.conf文件
+```
+#user  nobody;
+worker_processes  12;
+
+#pid        logs/nginx.pid;
+
+events {
+    worker_connections  1024;
+}
+
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    #log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+    #                  '$status $body_bytes_sent "$http_referer" '
+    #                  '"$http_user_agent" "$http_x_forwarded_for"';
+
+    #access_log  logs/access.log  main;
+
+    sendfile        on;
+    #tcp_nopush     on;
+
+    #keepalive_timeout  0;
+    keepalive_timeout  100;
+
+    #gzip  on;
+
+    server {
+        listen       8889;
+        server_name  10.14.221.88;
+        root /bankapp/hushu/myprogram/Nginx/html;
+
+        #charset koi8-r;
+
+        #access_log  logs/host.access.log  main;
+
+        location / {
+        proxy_pass http://127.0.0.1:8890;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                }
+
+        #error_page  404              /404.html;
+
+        # redirect server error pages to the static page /50x.html
+        #
+        #error_page   500 502 503 504  /50x.html;
+        #location = /50x.html {
+        #    root   html;
+        #}
+
+    }
+
+    server {
+        listen       8899;
+        server_name  10.14.221.88;
+        #root /home/address_similarity/html;
+
+        charset utf-8;
+
+        #access_log  logs/host.access.log  main;
+
+        location / {
+        #proxy_http_version 1.1;
+        #proxy_set_header Connection "";
+        proxy_pass http://127.0.0.1:9001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                }
+
+    upstream AI_ADDRESS {  # 对网址进行负载均衡
+        server 10.14.221.88:9001 weight=5;
+        server 10.14.221.88:9002 weight=10;
+    }
+
+    server {
+        listen 9090;  # 监听9090端口，外网访问的也是9090端口
+
+       location / {
+            proxy_pass http://AI_ADDRESS; # 设置一个虚拟的网址
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+    }
+
+
+}
+```
+
+
