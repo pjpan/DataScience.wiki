@@ -97,8 +97,31 @@ http {
 nginx -c nginx.conf
 ```
 
-3. flask的配置，falsk主程序，main.py，设置如下： 
+3. flask的配置，falsk主程序,设置如下： 
+配置gun_1.py文件,对gunicorn进行多进程设置，解决gunicorn的不稳定问题，
+[root@CNSZ445979 AddressSimilarity_v1.1]# cat gun_1.py
+```
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
 
+import os
+import gevent.monkey
+gevent.monkey.patch_all()
+
+import multiprocessing
+
+debug = True
+loglevel = 'debug'
+bind = '10.14.221.88:9001'
+pidfile = 'log/gunicorn.pid'
+logfile = 'log/debug.log'
+
+#启动的进程数
+workers = multiprocessing.cpu_count() * 2 + 1 
+worker_class = 'gunicorn.workers.ggevent.GeventWorker'
+
+x_forwarded_for_header = 'X-FORWARDED-FOR'
+```
 
 4. 启动gunicorn的配置；
 ```
