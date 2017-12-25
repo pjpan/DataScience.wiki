@@ -197,3 +197,21 @@ nohup gunicorn -c gun_1.py main:app >/dev/null 2>&1 &
 /home/app/anaconda3/bin/python /home/app/anaconda3/bin/gunicorn -c gun_1.py main:app
 ```
 这里需要注意的是，需要python环境中安装gunicorn,否则会报错；
+
+5. 最后启动一个daemon进程，监控gunicorn是否存在，否则自动重启一下;
+run_daemon.sh
+
+```
+#!/bin/sh
+
+PROGRAM="/home/app/anaconda3/bin/python /home/app/anaconda3/bin/gunicorn -c gun_1.py main:app"
+
+while true; do
+  sleep 10
+  processes_count=`ps aux | grep "${PROGRAM}" | grep -v grep | wc -l`
+  if [ ${processes_count} -lt 1 ]; then
+    nohup ${PROGRAM} >/dev/nul 2>&1 &
+  fi
+done
+```
+
